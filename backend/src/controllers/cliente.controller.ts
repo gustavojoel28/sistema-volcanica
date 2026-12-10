@@ -5,7 +5,10 @@ const prisma = new PrismaClient();
 
 export const getClientes = async (req: Request, res: Response): Promise<void> => {
   try {
-    const clientes = await prisma.cliente.findMany({ include: { ruta: true } });
+    const clientes = await prisma.cliente.findMany({ 
+      include: { ruta: true },
+      orderBy: { id: 'desc' } // <-- ORDENAR DEL MÁS RECIENTE AL MÁS ANTIGUO
+    });
     res.json(clientes);
   } catch (error) {
     res.status(500).json({ error: 'Error al obtener clientes' });

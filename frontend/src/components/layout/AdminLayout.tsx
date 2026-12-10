@@ -1,5 +1,5 @@
 import { Outlet, NavLink } from 'react-router-dom';
-import { Users, LayoutDashboard, Package, Receipt, LogOut } from 'lucide-react';
+import { Users, LayoutDashboard, Package, Receipt, LogOut,ShoppingCart } from 'lucide-react';
 import { Toaster } from 'react-hot-toast';
 
 export default function AdminLayout() {
@@ -15,12 +15,19 @@ export default function AdminLayout() {
           <NavLink to="/" className={({ isActive }) => `flex items-center gap-3 p-3 rounded-lg transition-colors ${isActive ? 'bg-yellow-500 text-blue-900 font-bold' : 'hover:bg-blue-700'}`}>
             <LayoutDashboard size={20} /> Dashboard
           </NavLink>
+
+          <NavLink to="/pedidos" className={({ isActive }) => `flex items-center gap-3 p-3 rounded-lg transition-colors ${isActive ? 'bg-yellow-500 text-blue-900 font-bold' : 'hover:bg-blue-700'}`}>
+            <ShoppingCart size={20} /> Gestión de Pedidos
+          </NavLink>
+
           <NavLink to="/clientes" className={({ isActive }) => `flex items-center gap-3 p-3 rounded-lg transition-colors ${isActive ? 'bg-yellow-500 text-blue-900 font-bold' : 'hover:bg-blue-700'}`}>
             <Users size={20} /> Clientes y Rutas
           </NavLink>
+
           <NavLink to="/inventario" className={({ isActive }) => `flex items-center gap-3 p-3 rounded-lg transition-colors ${isActive ? 'bg-yellow-500 text-blue-900 font-bold' : 'hover:bg-blue-700'}`}>
             <Package size={20} /> Control de Bidones
           </NavLink>
+          
           <NavLink to="/caja" className={({ isActive }) => `flex items-center gap-3 p-3 rounded-lg transition-colors ${isActive ? 'bg-yellow-500 text-blue-900 font-bold' : 'hover:bg-blue-700'}`}>
             <Receipt size={20} /> Gastos y Caja
           </NavLink>

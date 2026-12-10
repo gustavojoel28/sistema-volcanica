@@ -3,6 +3,7 @@ import AdminLayout from './components/layout/AdminLayout';
 import ClienteManager from './components/ClienteManager';
 import InventarioManager from './components/InventarioManager';
 import CajaManager from './components/CajaManager';
+import PedidoManager from './components/PedidoManager';
 
 function DashboardPlaceholder() {
   return (
@@ -19,6 +20,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<AdminLayout />}>
           <Route index element={<DashboardPlaceholder />} />
+          <Route path="pedidos" element={<PedidoManager />} /> {/* <-- NUEVA RUTA */}
           <Route path="clientes" element={<ClienteManager />} />
           <Route path="inventario" element={<InventarioManager />} />
           <Route path="caja" element={<CajaManager />} />

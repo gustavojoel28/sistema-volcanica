@@ -21,9 +21,17 @@ export default function ClienteManager() {
     try {
       const res = await fetch('http://localhost:3000/api/clientes');
       const data = await res.json();
-      setClientes(data);
+      
+      // Validación estricta: solo establecer si es un arreglo
+      if (Array.isArray(data)) {
+        setClientes(data);
+      } else {
+        console.error("La API no devolvió un arreglo:", data);
+        setClientes([]); 
+      }
     } catch (err) {
       toast.error('Error al cargar la base de datos');
+      setClientes([]); // Asegurar un arreglo vacío en caso de error de red
     }
   };
 
@@ -93,8 +101,9 @@ export default function ClienteManager() {
     }
   };
 
-  const filteredClientes = clientes.filter(cli => 
-    cli.nombre.toLowerCase().includes(searchTerm.toLowerCase())
+  // Aplicar Optional Chaining para proteger el método .toLowerCase() y asegurar el arreglo
+  const filteredClientes = (clientes || []).filter(cli => 
+    cli?.nombre?.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
   return (
@@ -139,7 +148,7 @@ export default function ClienteManager() {
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100">
-              {filteredClientes.map(cli => (
+              {filteredClientes?.map(cli => (
                 <tr key={cli.id} className="hover:bg-gray-50 transition-colors text-sm text-gray-700">
                   <td className="p-4 font-medium text-gray-900">#{cli.id}</td>
                   <td className="p-4 font-medium">{cli.nombre}</td>
@@ -160,7 +169,7 @@ export default function ClienteManager() {
                   </td>
                 </tr>
               ))}
-              {filteredClientes.length === 0 && (
+              {filteredClientes?.length === 0 && (
                 <tr>
                   <td colSpan={6} className="p-8 text-center text-gray-500">
                     No se encontraron clientes registrados.

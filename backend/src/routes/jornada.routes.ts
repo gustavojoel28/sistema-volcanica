@@ -1,10 +1,32 @@
 import { Router } from 'express';
-import { iniciarJornada, registrarEntrega, obtenerEstadoJornada } from '../controllers/jornada.controller';
+import { PrismaClient } from '@prisma/client';
 
 const router = Router();
+const prisma = new PrismaClient();
 
-router.post('/iniciar', iniciarJornada);
-router.post('/entrega', registrarEntrega);
-router.get('/:id/estado', obtenerEstadoJornada);
+// Obtener el estado de una jornada específica
+router.get('/:id/estado', async (req, res) => {
+  const { id } = req.params;
+  
+  try {
+    const jornada = await prisma.jornada.findUnique({
+      where: { id: Number(id) },
+      select: { estado: true, stockInicial: true } 
+    });
+
+    if (!jornada) {
+      // Si no hay jornada, devolvemos un 200 con un indicador en lugar de 404 
+      // para que el frontend no lance error en consola, sino que entienda que no hay turno.
+      return res.json({ existe: false });
+    }
+
+    res.json({ existe: true, ...jornada });
+  } catch (error) {
+    console.error("Error al obtener estado de jornada:", error);
+    res.status(500).json({ error: 'Error interno del servidor' });
+  }
+});
+
+// ... (aquí pueden ir tus otras rutas POST, PUT para jornadas) ...
 
 export default router;
